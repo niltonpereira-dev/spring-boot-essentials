@@ -2,7 +2,6 @@ package br.com.niltonpereira_dev.spring_boot_essentials.service;
 
 import br.com.niltonpereira_dev.spring_boot_essentials.database.model.ProdutoEntity;
 import br.com.niltonpereira_dev.spring_boot_essentials.dto.ProdutoDto;
-import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -59,6 +58,22 @@ public class ProdutoService {
 
         PRODUTOS.add(novoProduto);
         return novoProduto;
+    }
+
+    public ProdutoEntity atualizarProduto(ProdutoDto produtoDto, Integer id){
+        ProdutoEntity produto = PRODUTOS.stream()
+                .filter (p -> p.getId().equals(id))
+                .findAny()
+                .orElseThrow(() -> new RuntimeException("produto não encontrado"));
+        produto.setNome(produtoDto.getNome());
+        produto.setPreco(produtoDto.getPreco());
+        produto.setQuantidade(produtoDto.getQuantidade());
+        return produto;
+
+    }
+
+    public void removerProduto(Integer id){
+        PRODUTOS.removeIf(p -> p.getId().equals(id));
     }
 
 }
